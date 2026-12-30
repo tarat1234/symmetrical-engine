@@ -1,0 +1,11 @@
+workflows:
+  ios:
+    name: Lock In unsigned IPA
+    instance_type: mac_mini_m2
+    environment: {xcode: latest}
+    scripts:
+      - brew install xcodegen
+      - xcodegen generate
+      - xcodebuild -project LockIn.xcodeproj -scheme LockIn -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - mkdir Payload && cp -r build/Build/Products/Release-iphoneos/LockIn.app Payload/ && zip -qr LockIn.ipa Payload
+    artifacts: [LockIn.ipa]
